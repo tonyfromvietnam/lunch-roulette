@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Liverpool Street Lunch Drop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a toy for the office at 12:30
+   IDEA a loot-case reel, but the drops are lunch spots around Liverpool Street
+   PICTURE the full-width reel with a gold pointer, cards coloured by rarity tier
+   COLOUR night ground #0d1016, panel #161b24, six tier colours, gold accent
+   TYPE Saira Condensed 800 + Saira
+   LAYOUT title row, reel full bleed, controls + result side by side; phone stacks title, reel, button, result */
+:root{color-scheme:dark;--bg:#0d1016;--panel:#161b24;--panel2:#1c2230;--line:#2a3242;--ink:#eef1f6;--mute:#9aa4b5;--gold:#ffc83d;--cw:150px;--gap:6px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Saira Condensed",Saira,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h1 b{color:var(--gold)}
+h2{font-size:26px;font-weight:700;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.sub{color:var(--mute);margin:6px 0 0}
+.stat{text-align:right;color:var(--mute);font-size:14px}
+.stat .big{display:block;font-size:34px;color:var(--ink)}
+.reel{position:relative;height:210px;background:linear-gradient(#11151d,#0a0d12);border-block:1px solid var(--line);overflow:hidden}
+.strip{position:absolute;left:0;top:22px;display:flex;gap:var(--gap);will-change:transform}
+.reel::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold);z-index:3;box-shadow:0 0 14px var(--gold)}
+.reel::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 14%,transparent 86%,var(--bg) 100%)}
+.tri{position:absolute;left:50%;z-index:4;width:0;height:0;border:11px solid transparent;margin-left:-11px}
+.tri.a{top:0;border-top-color:var(--gold)}.tri.b{bottom:0;border-bottom-color:var(--gold)}
+.card{flex:0 0 var(--cw);height:166px;border-radius:6px;background:linear-gradient(180deg,var(--panel2) 35%,color-mix(in srgb,var(--t) 30%,var(--panel2)));border-bottom:5px solid var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}
+.plate{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 24px "Saira Condensed",sans-serif;color:var(--t);background:radial-gradient(circle,#0d1016 52%,color-mix(in srgb,var(--t) 45%,#0d1016) 54%,#0d1016 70%);border:2px solid color-mix(in srgb,var(--t) 60%,transparent)}
+.card .nm{font-weight:600;font-size:14px;line-height:1.2}
+.card .fd{font-size:13px;color:var(--mute);line-height:1.2}
+.card.win{outline:3px solid var(--t);outline-offset:-3px;box-shadow:0 0 30px color-mix(in srgb,var(--t) 70%,transparent)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:600 15px Saira,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.chip:focus-visible,.go:focus-visible,.ghost:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.go{width:100%;margin-top:8px;font:800 26px "Saira Condensed",sans-serif;letter-spacing:.02em;color:#1a1300;background:linear-gradient(#ffd866,#f0a800);border:0;border-radius:8px;padding:14px;min-height:60px;cursor:pointer;box-shadow:0 4px 0 #a06f00}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a06f00}
+.go:disabled{filter:grayscale(.6) brightness(.7);cursor:wait}
+.ghost{font:600 15px Saira,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.res{position:relative;overflow:hidden;border-top:5px solid var(--t,var(--line))}
+.res .tier{font-weight:600;color:var(--t,var(--mute));font-size:15px}
+.res .big{font-size:clamp(34px,4.5vw,48px);font-weight:800;margin:4px 0 6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);margin-bottom:14px}
+.facts span{white-space:nowrap}.facts b{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts a{color:#1a1300;background:var(--t,var(--gold));text-decoration:none;font-weight:600;border-radius:8px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+.odds{display:grid;gap:6px;margin-top:18px}
+.odd{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.odd i{display:block;height:8px;border-radius:4px;background:var(--t)}
+.odd span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hist li{display:flex;gap:10px;align-items:center;font-size:15px}
+.hist li::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--t)}
+.hist time{margin-left:auto;color:var(--mute);font-size:13px}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.spot{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--t);border-radius:6px;padding:10px 12px}
+.spot.off{opacity:.35}
+.spot .nm{font-weight:600}.spot .fd{color:var(--mute);font-size:14px}
+.foot{color:var(--mute);font-size:13px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(max-width:600px){:root{--cw:118px}.reel{height:190px}.card{height:150px}.plate{width:52px;height:52px;font-size:20px}.stat{text-align:left}}
+@media(prefers-reduced-motion:reduce){.go:active{transform:none}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div><h1>Liverpool Street <b>Lunch Drop</b></h1><p class="sub">Open the case. Eat what it lands on. No vetoes after 12:45.</p></div>
+  <div class="stat"><span class="big" id="nOpened">0</span>cases opened today</div>
+</div></header>
+
+<section class="reel" aria-label="Lunch reel"><div class="tri a"></div><div class="tri b"></div><div class="strip" id="strip"></div></section>
+
+<main class="band"><div class="wrap main">
+  <div class="panel">
+    <p class="lbl">Budget</p>
+    <div class="chips" id="budget">
+      <button class="chip" data-p="1" aria-pressed="true">£ under £10</button>
+      <button class="chip" data-p="2" aria-pressed="true">££ £10–20</button>
+      <button class="chip" data-p="3" aria-pressed="false">£££ £20+</button>
+    </div>
+    <div class="row"><label class="lbl" for="walk">Max walk from the station</label><b id="walkV">12 min</b></div>
+    <input id="walk" type="range" min="3" max="15" value="12">
+    <button class="go" id="go">OPEN CASE</button>
+    <div class="odds" id="odds" aria-label="Drop odds"></div>
+  </div>
+  <div class="panel res" id="res">
+    <div class="tier" id="rTier">Awaiting drop</div>
+    <div class="big" id="rName">Hit Open Case</div>
+    <div class="facts" id="rFacts"><span>Rarer tiers are pricier and further away. Golden Ticket is always in the pool.</span></div>
+    <div class="acts" id="rActs" hidden><a id="rMap" href="#">Open in Maps</a><button class="ghost" id="veto">Veto and reroll</button></div>
+    <h2 style="margin-top:22px">Recent drops</h2>
+    <ul class="hist" id="hist"></ul>
+  </div>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2>What's in the case</h2>
+  <div class="pool" id="pool"></div>
+  <p class="foot">Walk times are approximate from Liverpool Street station. Check opening hours before you commit.</p>
+</div></section>
+
+<script>
+{
+const TIERS=[
+ {n:'Desk Lunch',c:'#8b9bb4',w:50},
+ {n:'Quick Bite',c:'#4b7bff',w:26},
+ {n:'Proper Lunch',c:'#9a63ff',w:14},
+ {n:'Treat Yourself',c:'#e04bd3',w:7},
+ {n:'Big Spender',c:'#ff4d4d',w:2.6},
+ {n:'Golden Ticket',c:'#ffc83d',w:.4}];
+// name, food, walk (min), price 1-3, tier
+const SPOTS=[
+ ['Pret A Manger','Sandwiches & soup',2,1,0],
+ ['Tesco meal deal','Main, snack, drink',3,1,0],
+ ['Itsu','Gyoza & rice bowls',3,1,0],
+ ['Wasabi','Bento & sushi',3,1,0],
+ ['Leon','Wraps & boxes',3,1,0],
+ ['Tossed','Salads',4,1,0],
+ ['Spitalfields Market','Street food stalls',6,2,1],
+ ['Bleecker Burger','Smash burgers, Spitalfields',6,2,1],
+ ['Leadenhall Market','Market lunch crawl',9,2,1],
+ ['Brick Lane curry','Lunch thali deal',10,2,1],
+ ['Boxpark Shoreditch','Food containers',11,2,1],
+ ['Gunpowder','Indian small plates',7,2,2],
+ ['Beigel Bake','Salt beef bagel',11,1,2],
+ ['Dishoom Shoreditch','Bombay café',12,2,2],
+ ['Ottolenghi','Spitalfields deli',6,3,3],
+ ['Hawksmoor','Steak, Spitalfields',7,3,3],
+ ['Blacklock City','Chops & Sunday-style roasts',10,3,3],
+ ['Sushisamba','Heron Tower, 38th floor',4,3,4],
+ ['Duck & Waffle','Heron Tower, 40th floor',4,3,4],
+ ['Golden Ticket','Your pick. Someone else pays.',0,0,5]
+].map(([name,food,walk,p,t])=>({name,food,walk,p,t}));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=s=>s.split(/[\s&]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const price=p=>p?'£'.repeat(p):'Free';
+const budget=new Set([1,2]);const vetoed=new Set();
+let spinning=false,hist=[],opened=0,ac=null,muted=false;
+const today=new Date().toDateString();
+try{const s=JSON.parse(localStorage.getItem('lunchdrop')||'{}');if(s.day===today){hist=s.hist||[];opened=s.opened||0}}catch(e){}
+const save=()=>{try{localStorage.setItem('lunchdrop',JSON.stringify({day:today,hist,opened}))}catch(e){}};
+
+const ok=s=>s.t===5||(budget.has(s.p)&&s.walk<=+$('walk').value&&!vetoed.has(s.name));
+const pool=()=>SPOTS.filter(ok);
+function odds(){const el=pool();const live=TIERS.map((t,i)=>el.some(s=>s.t===i)?t.w:0);const sum=live.reduce((a,b)=>a+b,0);return live.map(w=>w/sum)}
+function roll(){const o=odds(),el=pool();let r=Math.random(),i=0;while(i<5&&r>=o[i]){r-=o[i];i++}const c=el.filter(s=>s.t===i);return c[Math.floor(Math.random()*c.length)]}
+
+const cardHTML=s=>{const t=TIERS[s.t];return `<div class="card" style="--t:${t.c}"><div class="plate">${s.t===5?'★':esc(ini(s.name))}</div><div class="nm">${esc(s.name)}</div><div class="fd">${s.t===5?'???':esc(s.food)}</div></div>`};
+
+function renderSide(){
+  const o=odds();
+  $('odds').innerHTML=TIERS.map((t,i)=>`<div class="odd" style="--t:${t.c}"><span>${t.n}</span><i style="width:${Math.max(o[i]*100,o[i]?1:0)}%"></i><span>${o[i]?(o[i]*100).toFixed(o[i]<.01?2:1)+'%':'off'}</span></div>`).join('');
+  $('pool').innerHTML=SPOTS.map(s=>`<div class="spot${ok(s)?'':' off'}" style="--t:${TIERS[s.t].c}"><div class="nm">${esc(s.name)}</div><div class="fd">${esc(s.food)} · ${price(s.p)} · ${s.walk} min</div></div>`).join('');
+  $('hist').innerHTML=hist.length?hist.map(h=>`<li style="--t:${TIERS[h.t].c}">${esc(h.name)}<time>${esc(h.at)}</time></li>`).join(''):'<li style="--t:var(--line)">Nothing yet today</li>';
+  $('nOpened').textContent=opened;
+}
+function idle(){const items=Array.from({length:30},roll);$('strip').innerHTML=items.map(cardHTML).join('');const st=step();$('strip').style.transform=`translateX(${$('strip').parentElement.clientWidth/2-12.5*st}px)`}
+function step(){const c=$('strip').firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle($('strip')).columnGap||6):156}
+
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
+function beep(f,d,v=.04,type='square',at=0){if(!ac||muted)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function fanfare(tier){const base=[392,440,523,587,659,784][tier];[0,1,2].concat(tier>=3?[3,4]:[]).forEach((k,i)=>beep(base*Math.pow(1.26,k),.25,.05,'triangle',i*.09))}
+
+function spin(){
+  if(spinning)return;audio();spinning=true;$('go').disabled=true;$('rActs').hidden=true;
+  const N=72,W=62,win=roll(),items=Array.from({length:N},roll);items[W]=win;
+  const strip=$('strip');strip.innerHTML=items.map(cardHTML).join('');strip.style.transform='translateX(0)';
+  const st=step(),cw=st-6,half=strip.parentElement.clientWidth/2;
+  const target=half-(W*st+cw*(.1+Math.random()*.8));
+  const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?700:6500;
+  const ease=t=>1-Math.pow(1-t,4);let t0=null,last=-1;
+  $('rTier').textContent='Rolling…';$('rName').textContent='…';$('rFacts').innerHTML='';$('res').style.removeProperty('--t');
+  const frame=ts=>{t0??=ts;const p=Math.min((ts-t0)/dur,1),x=target*ease(p);strip.style.transform=`translateX(${x}px)`;
+    const idx=Math.floor((half-x)/st);if(idx!==last){last=idx;beep(1500,.03)}
+    if(p<1)requestAnimationFrame(frame);else done(win,strip.children[W])};
+  requestAnimationFrame(frame);
+}
+function done(s,el){
+  spinning=false;$('go').disabled=false;el.classList.add('win');
+  const t=TIERS[s.t];fanfare(s.t);
+  $('res').style.setProperty('--t',t.c);$('rTier').textContent=t.n;$('rName').textContent=s.name;
+  $('rFacts').innerHTML=s.t===5?'<span>Spin winner names the place. Loser buys.</span>':`<span><b>${esc(s.food)}</b></span><span><b>${s.walk} min</b> walk</span><span><b>${price(s.p)}</b></span>`;
+  $('rMap').hidden=s.t===5;$('rMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' Liverpool Street London');
+  $('veto').dataset.name=s.name;$('veto').hidden=s.t===5;$('rActs').hidden=false;
+  opened++;hist.unshift({name:s.name,t:s.t,at:new Date().toTimeString().slice(0,5)});hist=hist.slice(0,6);save();renderSide();
+}
+
+$('budget').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||spinning)return;const p=+b.dataset.p;
+  if(budget.has(p)){if(budget.size===1)return;budget.delete(p)}else budget.add(p);b.setAttribute('aria-pressed',budget.has(p));renderSide()});
+$('walk').addEventListener('input',e=>{$('walkV').textContent=e.target.value+' min';renderSide()});
+$('go').addEventListener('click',spin);
+$('veto').addEventListener('click',e=>{vetoed.add(e.currentTarget.dataset.name);renderSide();spin()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();spin()}});
+const ro=new ResizeObserver(()=>{if(!spinning&&!$('strip').querySelector('.win'))idle()});ro.observe($('strip').parentElement);
+renderSide();idle();
+}
+</script>
+
+</body>
+</html>
