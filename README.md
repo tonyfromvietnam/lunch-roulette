@@ -1,6 +1,8 @@
-# 🎰 Lunch Drop — Liverpool Street
+# Lunch Drop — Liverpool Street
 
-Can't decide on lunch? Spin the reel. Wherever the red line stops, that's lunch.
+Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch — with a photo, the dish reviewers rate most, and a map link.
+
+Styled after the [Pivotal Partners](https://pivotalpartners.io/) site: white, black, Urbanist, thin rules.
 
 ![Lunch Drop desktop](docs/screenshot.png)
 
@@ -11,20 +13,27 @@ Can't decide on lunch? Spin the reel. Wherever the red line stops, that's lunch.
 ## How it works
 1. Pick your budget (£ / ££ / £££) and max walk time.
 2. Hit **Spin** (or press Space).
-3. Don't like it? **Nah, again** removes it for this session and spins again.
+3. Don't like it? **Spin again** removes it for this session and spins again.
 
-Rarer tiers are pricier and further away:
+**Every spot has the same chance.** With all 20 spots in the draw, that's 5% each. Filters shrink the draw, and the odds line under the reel shows the live figure.
 
-| Tier | Odds | Examples |
+Colours are just labels for the kind of lunch:
+
+| Colour | Label | Examples |
 |---|---|---|
-| ⚪ Desk lunch | 50% | Pret, Itsu, Tesco meal deal |
-| 🔵 Quick bite | 26% | Spitalfields Market, Bleecker |
-| 🟣 Proper lunch | 14% | Dishoom, Beigel Bake |
-| 🩷 Treat | 7% | Hawksmoor, Blacklock |
-| 🔴 Big spender | 2.6% | Sushisamba, Duck & Waffle |
-| 🟡 Golden ticket | 0.4% | You pick, someone else pays |
+| ⚪ | Desk lunch | Pret, Itsu, Tesco meal deal |
+| 🔵 | Quick bite | Spitalfields Market, Bleecker |
+| 🟣 | Proper lunch | Dishoom, Gunpowder, Beigel Bake |
+| 🩷 | Treat | Hawksmoor, Blacklock, Ottolenghi |
+| 🔴 | Big spender | Sushisamba, Duck & Waffle |
+| 🟡 | Golden ticket | You pick, someone else pays |
 
 More detail: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
+
+## Photos and reviews
+- The app loads a photo from `img/<key>.jpg` for any spot listed in the `PHOTOS` set, and shows a drawn illustration otherwise. **Photos aren't added yet.** They'll come from Wikimedia Commons under open licences, each credited in `docs/CREDITS.md`.
+- "Must order" picks come from published reviews (The Infatuation, Time Out, Condé Nast Traveler, The Guardian, Tripadvisor). Sources: [docs/SOURCES.md](docs/SOURCES.md).
+- Restaurant-owned photos (Instagram, Google Maps, their websites) are **not** used: they're copyrighted and this repo is public.
 
 ## Add or change spots
 See [docs/ADDING-SPOTS.md](docs/ADDING-SPOTS.md). One line per place.
@@ -37,6 +46,7 @@ See [docs/ADDING-SPOTS.md](docs/ADDING-SPOTS.md). One line per place.
 ## Project layout
 ```
 index.html                  # the whole app (HTML + CSS + JS, no dependencies)
+docs/SOURCES.md             # where each must-order pick comes from
 docs/HOW-IT-WORKS.md        # odds, reel mechanics, storage
 docs/ADDING-SPOTS.md        # how to edit the lunch list
 docs/screenshot*.png        # README images
