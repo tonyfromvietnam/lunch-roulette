@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, in Pivotal Partners' house style but daylight
+/* VOICE everyday, clean editorial style in daylight
    IDEA a prize reel where each prize is a real lunch near Liverpool Street
    PICTURE the reel of food photos with a black needle; the winning dish large beside its verdict
    COLOUR white, black ink, greys #f3f3f3 #e0e0e0, six rarity colours as thin accents; photos bring the colour
-   TYPE Urbanist throughout, light weights, big tight headlines with a greyed tail like the Pivotal site
+   TYPE Urbanist throughout, light weights, big tight headlines with a greyed tail
    LAYOUT wordmark bar, headline + spin, reel full bleed, result photo | verdict, then the photo menu */
 :root{color-scheme:light;--bg:#fff;--soft:#f3f3f3;--line:#e0e0e0;--ink:#000;--mute:#7b7b7b;--cw:168px;--gap:12px}
 *{box-sizing:border-box;min-width:0}
@@ -20,8 +20,7 @@ html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 Urbanist,system-ui,sans-serif;margin:0;overflow-x:clip}
 .pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.bar{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
-.mark{font-size:13px;letter-spacing:.42em;line-height:1.25;font-weight:400}
+.bar{display:flex;justify-content:flex-end;align-items:center;height:56px;border-bottom:1px solid var(--line)}
 .loc{display:inline-flex;align-items:center;gap:6px;font-size:15px}
 .loc svg{width:16px;height:16px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:40px 28px}
@@ -109,7 +108,7 @@ footer a{color:inherit}
  <symbol id="coffee" viewBox="0 0 64 64"><path d="M26 5c0 3 3 3 3 6M37 5c0 3 3 3 3 6" stroke="#b9c4cc" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 21h28l-3 35H21z" fill="#fff" stroke="#e5d9c8" stroke-width="2"/><rect x="15" y="15" width="34" height="7" rx="3" fill="#8a5a3b"/><path d="M20 33h24l-1.4 11H21.4z" fill="#c98a4b"/></symbol>
  <symbol id="pasta" viewBox="0 0 64 64"><path d="M44 4 54 24M52 4l6 20" stroke="#c98a4b" stroke-width="3" stroke-linecap="round"/><path d="M8 34h48a24 20 0 0 1-48 0z" fill="#5aa7e0"/><path d="M14 42h36" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M14 30c4-6 10 2 14-3s10 2 14-3 8 0 8 3c0 4-6 6-18 6s-18-1-18-3z" fill="#f6d27b"/><circle cx="26" cy="27" r="3" fill="#ef6b5b"/><circle cx="40" cy="26" r="3" fill="#ef6b5b"/></symbol>
 </svg>
-<div class="pad"><div class="wrap bar"><div class="mark">PIVOTAL<br>PARTNERS</div><span class="loc"><svg><use href="#pin"/></svg>Liverpool St</span></div></div>
+<div class="pad"><div class="wrap bar"><span class="loc"><svg><use href="#pin"/></svg>Liverpool St</span></div></div>
 
 <section class="pad"><div class="wrap hero">
  <h1>Lunch, <u>decided.</u><br><span>One spin at a time.</span></h1>
