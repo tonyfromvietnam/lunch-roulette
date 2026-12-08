@@ -18,6 +18,6 @@ Dish picks are house signatures and popular staples from each place's own menu, 
 | Honi Poke | Salmon poke bowl | Signature bowl |
 | Coco di Mama | Slow-cooked beef ragu pasta | Pasta-pot staple |
 | Moshi Moshi Sushi | Sushi set with miso soup | Lunch set staple |
-| Assenheims 56 | Marinated chicken box | "Our famous South American grilled boneless chicken" — [assenheims.co.uk/menu](https://assenheims.co.uk/menu/) |
+| Assenheims 56 | Marinated chicken box | "Our famous South American grilled boneless chicken" - [assenheims.co.uk/menu](https://assenheims.co.uk/menu/) |
 
 Walk times are routed walking minutes from Liverpool Street station, rounded. Prices follow the Google listing's price-per-person range where shown (£1–10 → £, £10–20 → ££, £20+ → £££); Tesco, M&S, Spitalfields Market and Coco di Mama show no range and are priced from their usual lunch spend.

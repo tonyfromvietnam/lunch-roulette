@@ -1,13 +1,13 @@
-# Lunch Drop — Liverpool Street
+# Lunch Drop - Liverpool Street
 
-Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch — with a must-order dish and a map link to the exact spot.
+Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch - with a must-order dish and a map link to the exact spot.
 
 Styled after the [Pivotal Partners](https://pivotalpartners.io/) site: white, black, Urbanist, thin rules.
 
 ![Lunch Drop desktop](docs/screenshot.png)
 
 ## Play
-- **Live:** https://tonyfromvietnam.github.io/lunch-roulette/ (once GitHub Pages is on — see below)
+- **Live:** https://tonyfromvietnam.github.io/lunch-roulette/ (once GitHub Pages is on - see below)
 - **Local:** open `index.html` in any browser. No install, no build.
 
 ## How it works
@@ -30,7 +30,7 @@ Colours are just labels for the kind of lunch:
 More detail: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
 
 ## Photos and dishes
-- The app loads a photo from `img/<key>.jpg` for any spot listed in the `PHOTOS` set, and shows a drawn illustration otherwise. **Photos aren't added yet.** They'll come from Wikimedia Commons under open licences, each credited in `docs/CREDITS.md`.
+- Every spot has a real photo in `img/<key>.jpg`, listed in the `PHOTOS` set. Photos come from Wikimedia Commons and Flickr under Creative Commons licences, each credited in [docs/CREDITS.md](docs/CREDITS.md). A spot without a photo shows a drawn illustration instead.
 - "Must order" picks are house signatures and popular staples from each place's own menu. Sources: [docs/SOURCES.md](docs/SOURCES.md).
 - Restaurant-owned photos (Instagram, Google Maps, their websites) are **not** used: they're copyrighted and this repo is public.
 - The **Map** button opens the exact Google listing saved for each spot.

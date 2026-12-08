@@ -142,7 +142,7 @@ footer a{color:inherit}
  </div>
  <div class="pool" id="pool"></div>
 </div></main>
-<footer class="pad"><div class="wrap">Photos: Wikimedia Commons contributors, see credits in the repo. Dish picks are house signatures and popular staples. Walk times approximate.</div></footer>
+<footer class="pad"><div class="wrap">Photos from Wikimedia Commons and Flickr, credited in docs/CREDITS.md. Dish picks are house signatures and popular staples. Walk times approximate.</div></footer>
 
 <script>
 {
@@ -170,7 +170,7 @@ const SPOTS=[
  ['Moshi Moshi Sushi','moshimoshi','sushi',2,3,3,'Sushi set with miso soup','','https://share.google/aFFXP4NUMM3H5X17k'],
  ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','','https://share.google/TscgVuqvcQlaKuIp0']
 ].map(([name,img,icon,walk,p,t,dish,note,url])=>({name,img,icon,walk,p,t,dish,note,url}));
-const PHOTOS=new Set(/*PHOTOS*/[]);
+const PHOTOS=new Set(['threeuncles','nandos','mesicafe','ivycitygarden','chipotle','tortilla','mcdonalds','tesco','spitalfields','ms','greggs','honipoke','cocodimama','moshimoshi','assenheims']);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
