@@ -1,7 +1,7 @@
 # How it works
 
 ## The roll
-1. The app builds the **eligible pool**: spots inside your budget and walk limit, minus anything vetoed this session.
+1. The app builds the **eligible pool**: every spot, minus anything vetoed this session. There are no budget or walk filters.
 2. It picks one spot at random. **Every eligible spot has exactly the same chance** (1 ÷ spots in the draw). Tiers don't affect the odds; they only colour the cards.
 
 The winner is decided *before* the animation starts. The reel just shows it.
@@ -20,4 +20,4 @@ Each spot carries its own Google Maps link. The **Map** button on the result ope
 - Nothing is sent anywhere. No accounts, no tracking, no server.
 
 ## Tech
-Single static `index.html`: plain HTML/CSS/JS, inline SVG illustrations (photos when added to `img/`), Web Audio for sound, Google Fonts (Urbanist, matching pivotalpartners.io). Works offline apart from fonts.
+Single static `index.html`: plain HTML/CSS/JS, inline SVG illustrations (photos when added to `img/`), Web Audio for sound, Google Fonts (Urbanist). Works offline apart from fonts.

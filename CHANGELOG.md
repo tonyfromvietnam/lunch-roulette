@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 - 2026-12-08
+- Removed the budget and walk-time filters. All 15 spots are always in the draw at 6.7% each; price and walk time now show on the result as information only.
+- Removed the Pivotal Partners logo from the header.
+
 ## 0.5.0 - 2026-12-08
 - Real photos for all 15 spots in `img/`, from Wikimedia Commons and Flickr under Creative Commons licences (see docs/CREDITS.md). Illustrations remain as the fallback for any future spot without a photo.
 

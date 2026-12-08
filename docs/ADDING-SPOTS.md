@@ -12,8 +12,8 @@ All spots live in the `SPOTS` array in `index.html`:
 | name | Shown on the card |
 | photo key | Loads `img/<key>.jpg`. Add the key to the `PHOTOS` set too |
 | fallback icon | Drawn illustration used when there's no photo (list below) |
-| walk | Minutes on foot from Liverpool Street station |
-| price | 1 = under £10, 2 = £10–20, 3 = £20+ |
+| walk | Minutes on foot from Liverpool Street station, shown on the result (not a filter) |
+| price | 1 = under £10, 2 = £10–20, 3 = £20+, shown as £ symbols on the result (not a filter) |
 | tier | 0 Desk lunch · 1 Quick bite · 2 Proper lunch · 3 Treat · 4 Big spender |
 | must order | The dish shown on the result |
 | review note | Optional rating line, e.g. `The Infatuation 8.0` |
