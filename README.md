@@ -11,11 +11,10 @@ Styled after the [Pivotal Partners](https://pivotalpartners.io/) site: white, bl
 - **Local:** open `index.html` in any browser. No install, no build.
 
 ## How it works
-1. Pick your budget (£ / ££ / £££) and max walk time.
-2. Hit **Spin** (or press Space).
-3. Don't like it? **Spin again** removes it for this session and spins again.
+1. Hit **Spin** (or press Space).
+2. Don't like it? **Spin again** removes it for this session and spins again.
 
-**Every spot has the same chance.** With all 15 spots in the draw, that's 6.7% each. Filters shrink the draw, and the odds line under the reel shows the live figure.
+**Every spot has the same chance.** All 15 spots are always in the draw, that's 6.7% each. There are no budget or walk filters; price and walk time are shown on the result as information only. The odds line under the reel shows the live figure as spots are spun away.
 
 Colours are just labels for the kind of lunch:
 

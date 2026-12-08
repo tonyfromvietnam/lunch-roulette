@@ -1,7 +1,7 @@
 # How it works
 
 ## The roll
-1. The app builds the **eligible pool**: spots inside your budget and walk limit, minus anything vetoed this session.
+1. The app builds the **eligible pool**: every spot, minus anything vetoed this session. There are no budget or walk filters.
 2. It picks one spot at random. **Every eligible spot has exactly the same chance** (1 ÷ spots in the draw). Tiers don't affect the odds; they only colour the cards.
 
 The winner is decided *before* the animation starts. The reel just shows it.
