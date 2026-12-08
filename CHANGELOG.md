@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 — 2026-12-08
+- Real photos for all 15 spots in `img/`, from Wikimedia Commons and Flickr under Creative Commons licences (see docs/CREDITS.md). Illustrations remain as the fallback for any future spot without a photo.
+
 ## 0.4.0 — 2026-12-08
 - Replaced all 20 spots with 15 Liverpool Street picks: Three Uncles, Nando's, Mesi Cafe, The Ivy City Garden, Chipotle, Tortilla, McDonald's, Tesco, Spitalfields Market, M&S, Greggs, Honi Poke, Coco di Mama, Moshi Moshi Sushi, Assenheims 56.
 - The Map button now opens each spot's exact Google listing.
