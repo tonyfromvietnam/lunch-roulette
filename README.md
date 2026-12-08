@@ -2,7 +2,7 @@
 
 Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch - with a must-order dish and a map link to the exact spot.
 
-Styled after the [Pivotal Partners](https://pivotalpartners.io/) site: white, black, Urbanist, thin rules.
+White, black, Urbanist, thin rules.
 
 ![Lunch Drop desktop](docs/screenshot.png)
 

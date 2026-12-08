@@ -20,4 +20,4 @@ Each spot carries its own Google Maps link. The **Map** button on the result ope
 - Nothing is sent anywhere. No accounts, no tracking, no server.
 
 ## Tech
-Single static `index.html`: plain HTML/CSS/JS, inline SVG illustrations (photos when added to `img/`), Web Audio for sound, Google Fonts (Urbanist, matching pivotalpartners.io). Works offline apart from fonts.
+Single static `index.html`: plain HTML/CSS/JS, inline SVG illustrations (photos when added to `img/`), Web Audio for sound, Google Fonts (Urbanist). Works offline apart from fonts.
