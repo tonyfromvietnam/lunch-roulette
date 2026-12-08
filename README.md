@@ -1,13 +1,13 @@
-# Lunch Drop — Liverpool Street
+# Lunch Drop - Liverpool Street
 
-Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch — with a must-order dish and a map link to the exact spot.
+Can't decide on lunch? Spin the reel. Wherever the line stops, that's lunch - with a must-order dish and a map link to the exact spot.
 
 Styled after the [Pivotal Partners](https://pivotalpartners.io/) site: white, black, Urbanist, thin rules.
 
 ![Lunch Drop desktop](docs/screenshot.png)
 
 ## Play
-- **Live:** https://tonyfromvietnam.github.io/lunch-roulette/ (once GitHub Pages is on — see below)
+- **Live:** https://tonyfromvietnam.github.io/lunch-roulette/ (once GitHub Pages is on - see below)
 - **Local:** open `index.html` in any browser. No install, no build.
 
 ## How it works

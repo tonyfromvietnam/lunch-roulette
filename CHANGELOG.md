@@ -1,26 +1,26 @@
 # Changelog
 
-## 0.5.0 — 2026-12-08
+## 0.5.0 - 2026-12-08
 - Real photos for all 15 spots in `img/`, from Wikimedia Commons and Flickr under Creative Commons licences (see docs/CREDITS.md). Illustrations remain as the fallback for any future spot without a photo.
 
-## 0.4.0 — 2026-12-08
+## 0.4.0 - 2026-12-08
 - Replaced all 20 spots with 15 Liverpool Street picks: Three Uncles, Nando's, Mesi Cafe, The Ivy City Garden, Chipotle, Tortilla, McDonald's, Tesco, Spitalfields Market, M&S, Greggs, Honi Poke, Coco di Mama, Moshi Moshi Sushi, Assenheims 56.
 - The Map button now opens each spot's exact Google listing.
 - Removed the Golden ticket.
 - Walk times set from routed walking minutes from Liverpool Street station; prices from each listing's price-per-person range.
 - New chicken, coffee and pasta icons. "Must order" picks are now house signatures and popular staples (see docs/SOURCES.md).
 
-## 0.3.0 — 2026-12-02
+## 0.3.0 - 2026-12-02
 - Restyled to match pivotalpartners.io: white and black, Urbanist, thin rules, square corners.
 - Equal odds: every spot in the draw has the same chance. Tiers are colour labels only.
 - Photo support: drop `img/<key>.jpg` in and list the key in `PHOTOS`. Illustrations show until then.
 - "Must order" dish per spot from published reviews, with rating where available.
 
-## 0.2.0 — 2026-12-02
+## 0.2.0 - 2026-12-02
 - Light, chill redesign: Liverpool Street skyline header, illustrated food cards, minimal text.
 - Live odds shown as coloured dots; recent drops shown as icons.
 - "Nah, again" veto and reroll.
 - GitHub Pages deploy workflow and docs.
 
-## 0.1.0 — 2026-12-02
+## 0.1.0 - 2026-12-02
 - First prototype: case-opening reel, 6 rarity tiers, budget and walk filters.

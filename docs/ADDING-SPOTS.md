@@ -36,4 +36,4 @@ New icon? Add a `<symbol id="yourname" viewBox="0 0 64 64">…</symbol>` to the 
 Every spot has the same chance, so adding a spot lowers everyone else's odds slightly. To weight a place more heavily, list it twice.
 
 ## Tips
-- Walk times are approximate — check them with the team.
+- Walk times are approximate - check them with the team.
