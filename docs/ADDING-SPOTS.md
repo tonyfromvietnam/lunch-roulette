@@ -3,8 +3,8 @@
 All spots live in the `SPOTS` array in `index.html`:
 
 ```js
-// name, photo key, fallback icon, walk, price, tier, must order, review note
-['Bleecker Burger','bleecker','burger',6,2,1,'Bacon cheeseburger','Time Out ★★★★★'],
+// name, photo key, fallback icon, walk, price, tier, must order, review note, map link
+['Three Uncles','threeuncles','bowl',4,2,2,'Three roast meats on rice','','https://share.google/wAewac6rry2eKTQdw'],
 ```
 
 | Field | Meaning |
@@ -14,9 +14,10 @@ All spots live in the `SPOTS` array in `index.html`:
 | fallback icon | Drawn illustration used when there's no photo (list below) |
 | walk | Minutes on foot from Liverpool Street station |
 | price | 1 = under £10, 2 = £10–20, 3 = £20+ |
-| tier | 0 Desk lunch · 1 Quick bite · 2 Proper lunch · 3 Treat · 4 Big spender · 5 Golden ticket |
+| tier | 0 Desk lunch · 1 Quick bite · 2 Proper lunch · 3 Treat · 4 Big spender |
 | must order | The dish shown on the result |
 | review note | Optional rating line, e.g. `The Infatuation 8.0` |
+| map link | Google Maps link for the exact listing. Leave `''` to fall back to a name search |
 
 ## Adding a photo
 1. Use a photo you're allowed to publish: your own, or an openly licensed one (Wikimedia Commons, Unsplash, Pexels).
@@ -27,7 +28,7 @@ All spots live in the `SPOTS` array in `index.html`:
 Don't use photos from restaurants' websites, Instagram or Google Maps without permission.
 
 ## Available icons
-`sandwich` `crisps` `sushi` `bowl` `wrap` `salad` `burger` `curry` `bagel` `steak` `stall` `croissant` `waffle` `ticket`
+`sandwich` `crisps` `sushi` `bowl` `wrap` `salad` `burger` `curry` `bagel` `steak` `stall` `croissant` `waffle` `chicken` `coffee` `pasta` `ticket`
 
 New icon? Add a `<symbol id="yourname" viewBox="0 0 64 64">…</symbol>` to the SVG sprite at the top of `<body>`.
 

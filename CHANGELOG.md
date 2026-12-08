@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-08
+- Replaced all 20 spots with 15 Liverpool Street picks: Three Uncles, Nando's, Mesi Cafe, The Ivy City Garden, Chipotle, Tortilla, McDonald's, Tesco, Spitalfields Market, M&S, Greggs, Honi Poke, Coco di Mama, Moshi Moshi Sushi, Assenheims 56.
+- The Map button now opens each spot's exact Google listing.
+- Removed the Golden ticket.
+- Walk times set from routed walking minutes from Liverpool Street station; prices from each listing's price-per-person range.
+- New chicken, coffee and pasta icons. "Must order" picks are now house signatures and popular staples (see docs/SOURCES.md).
+
 ## 0.3.0 — 2026-12-02
 - Restyled to match pivotalpartners.io: white and black, Urbanist, thin rules, square corners.
 - Equal odds: every spot in the draw has the same chance. Tiers are colour labels only.

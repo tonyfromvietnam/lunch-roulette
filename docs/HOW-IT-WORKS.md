@@ -1,7 +1,7 @@
 # How it works
 
 ## The roll
-1. The app builds the **eligible pool**: spots inside your budget and walk limit, minus anything vetoed this session. The Golden Ticket is always eligible.
+1. The app builds the **eligible pool**: spots inside your budget and walk limit, minus anything vetoed this session.
 2. It picks one spot at random. **Every eligible spot has exactly the same chance** (1 ÷ spots in the draw). Tiers don't affect the odds; they only colour the cards.
 
 The winner is decided *before* the animation starts. The reel just shows it.
@@ -12,8 +12,11 @@ The winner is decided *before* the animation starts. The reel just shows it.
 - A soft tick plays each time a card passes the line; a chime plays on landing.
 - With *reduce motion* turned on in the OS, the spin takes 0.7 s.
 
+## The map link
+Each spot carries its own Google Maps link. The **Map** button on the result opens that exact listing; a spot without a link falls back to a Google Maps search for its name near Liverpool Street.
+
 ## Storage
-- The last 8 drops for **today** are kept in the browser's `localStorage` (key `lunchdrop`) and reset the next day.
+- The last 6 drops for **today** are kept in the browser's `localStorage` (key `lunchdrop`) and reset the next day.
 - Nothing is sent anywhere. No accounts, no tracking, no server.
 
 ## Tech

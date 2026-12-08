@@ -105,6 +105,9 @@ footer a{color:inherit}
  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#ff6b4a"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></symbol>
  <symbol id="again" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><g fill="#ff6b4a"><circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="16" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="8" cy="16" r="1.8"/></g></symbol>
+ <symbol id="chicken" viewBox="0 0 64 64"><ellipse cx="40" cy="24" rx="17" ry="13" transform="rotate(35 40 24)" fill="#c96a3b"/><ellipse cx="36" cy="20" rx="8" ry="4.5" transform="rotate(35 36 20)" fill="#e08a52"/><path d="M30 34 15 49" stroke="#f3e3cf" stroke-width="6" stroke-linecap="round"/><circle cx="12" cy="52" r="5" fill="#f3e3cf"/><circle cx="19" cy="54" r="5" fill="#f3e3cf"/></symbol>
+ <symbol id="coffee" viewBox="0 0 64 64"><path d="M26 5c0 3 3 3 3 6M37 5c0 3 3 3 3 6" stroke="#b9c4cc" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 21h28l-3 35H21z" fill="#fff" stroke="#e5d9c8" stroke-width="2"/><rect x="15" y="15" width="34" height="7" rx="3" fill="#8a5a3b"/><path d="M20 33h24l-1.4 11H21.4z" fill="#c98a4b"/></symbol>
+ <symbol id="pasta" viewBox="0 0 64 64"><path d="M44 4 54 24M52 4l6 20" stroke="#c98a4b" stroke-width="3" stroke-linecap="round"/><path d="M8 34h48a24 20 0 0 1-48 0z" fill="#5aa7e0"/><path d="M14 42h36" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M14 30c4-6 10 2 14-3s10 2 14-3 8 0 8 3c0 4-6 6-18 6s-18-1-18-3z" fill="#f6d27b"/><circle cx="26" cy="27" r="3" fill="#ef6b5b"/><circle cx="40" cy="26" r="3" fill="#ef6b5b"/></symbol>
 </svg>
 <div class="pad"><div class="wrap bar"><div class="mark">PIVOTAL<br>PARTNERS</div><span class="loc"><svg><use href="#pin"/></svg>Liverpool St</span></div></div>
 
@@ -139,7 +142,7 @@ footer a{color:inherit}
  </div>
  <div class="pool" id="pool"></div>
 </div></main>
-<footer class="pad"><div class="wrap">Photos: Wikimedia Commons contributors, see credits in the repo. Dish picks from published reviews. Walk times approximate.</div></footer>
+<footer class="pad"><div class="wrap">Photos: Wikimedia Commons contributors, see credits in the repo. Dish picks are house signatures and popular staples. Walk times approximate.</div></footer>
 
 <script>
 {
@@ -148,31 +151,25 @@ const TIERS=[
  {n:'Quick bite',c:'#3d7bfd'},
  {n:'Proper lunch',c:'#8b5cf6'},
  {n:'Treat',c:'#ec4899'},
- {n:'Big spender',c:'#ef4444'},
- {n:'Golden ticket',c:'#e8a800'}];
-// name, photo key, fallback icon, walk, price, tier, must order, review note
+ {n:'Big spender',c:'#ef4444'}];
+// name, photo key, fallback icon, walk, price, tier, must order, review note, map link
 const SPOTS=[
- ['Pret','pret','sandwich',2,1,0,'Hoisin duck wrap',''],
- ['Tesco meal deal','tesco','crisps',3,1,0,'Main, snack, drink',''],
- ['Itsu','itsu','sushi',3,1,0,'Chicken gyoza',''],
- ['Wasabi','wasabi','bowl',3,1,0,'Chicken katsu curry',''],
- ['Leon','leon','wrap',3,1,0,'Moroccan meatballs box',''],
- ['Tossed','tossed','salad',4,1,0,'Chicken caesar',''],
- ['Spitalfields Market','spitalfields','stall',6,2,1,'Graze the street-food stalls',''],
- ['Bleecker Burger','bleecker','burger',6,2,1,'Bacon cheeseburger','Time Out ★★★★★'],
- ['Leadenhall Market','leadenhall','stall',9,2,1,'Market lunch under the glass roof',''],
- ['Brick Lane curry','bricklane','curry',10,2,1,'Lunch thali',''],
- ['Boxpark','boxpark','burger',11,2,1,'Pick a container, any container',''],
- ['Gunpowder','gunpowder','curry',7,2,2,'Spicy venison & vermicelli doughnut','The Infatuation 8.0'],
- ['Beigel Bake','beigel','bagel',11,1,2,'Hot salt beef beigel',''],
- ['Dishoom','dishoom','curry',12,2,2,'Chicken ruby + house black daal','The Infatuation 7.6'],
- ['Ottolenghi','ottolenghi','croissant',6,3,3,'Shawarma chicken skewer',''],
- ['Hawksmoor','hawksmoor','steak',7,3,3,'Steak with bone marrow gravy','Tripadvisor 4.3'],
- ['Blacklock','blacklock','steak',10,3,3,'"All In" chops',''],
- ['Sushisamba','sushisamba','sushi',4,3,4,'Yellowtail with jalapeño',''],
- ['Duck & Waffle','duckwaffle','waffle',4,3,4,'Duck & waffle, fried duck egg',''],
- ['Golden ticket','','ticket',0,0,5,'You pick. Someone else pays.','']
-].map(([name,img,icon,walk,p,t,dish,note])=>({name,img,icon,walk,p,t,dish,note}));
+ ['Three Uncles','threeuncles','bowl',4,2,2,'Three roast meats on rice','','https://share.google/wAewac6rry2eKTQdw'],
+ ['Nando\'s','nandos','chicken',2,2,2,'Half chicken with peri-salted chips','','https://share.google/CO2ohZPXF3OfFSbl9'],
+ ['Mesi Cafe','mesicafe','coffee',5,1,1,'Lasagna','','https://share.google/JhNA7QLbh020BqADQ'],
+ ['The Ivy City Garden','ivycitygarden','steak',3,3,4,'Steak frites','','https://share.google/iOHKLfprd3GhhsZkm'],
+ ['Chipotle','chipotle','wrap',8,2,1,'Chicken burrito bowl','','https://share.google/lB65rHhyk3mnPnyQs'],
+ ['Tortilla','tortilla','wrap',2,2,1,'Chicken burrito','','https://share.google/58QCXLvcAOkMf9zih'],
+ ['McDonald\'s','mcdonalds','burger',2,1,1,'Big Mac meal','','https://share.google/lOHkmz7n9R4NtvRhM'],
+ ['Tesco','tesco','crisps',3,1,0,'Meal deal: main, snack, drink','','https://share.google/ayCKQTRDiHAs0xs3d'],
+ ['Spitalfields Market','spitalfields','stall',9,2,1,'Graze the street-food stalls','','https://share.google/FZcvAuGQslnvIv7vi'],
+ ['M&S','ms','sandwich',2,1,0,'Meal deal sandwich and snack','','https://share.google/veklxgWnIFUTDs0V9'],
+ ['Greggs','greggs','croissant',2,1,0,'Sausage roll','','https://share.google/5tKC1A06XawQjFRp0'],
+ ['Honi Poke','honipoke','bowl',3,2,1,'Salmon poke bowl','','https://share.google/Bh1hG1QqfObYV6vsI'],
+ ['Coco di Mama','cocodimama','pasta',2,1,1,'Slow-cooked beef ragu pasta','','https://share.google/DqOyg8eD0pEOJqJJb'],
+ ['Moshi Moshi Sushi','moshimoshi','sushi',2,3,3,'Sushi set with miso soup','','https://share.google/aFFXP4NUMM3H5X17k'],
+ ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','','https://share.google/TscgVuqvcQlaKuIp0']
+].map(([name,img,icon,walk,p,t,dish,note,url])=>({name,img,icon,walk,p,t,dish,note,url}));
 const PHOTOS=new Set(/*PHOTOS*/[]);
 
 const $=id=>document.getElementById(id);
@@ -184,11 +181,11 @@ const today=new Date().toDateString();
 try{const s=JSON.parse(localStorage.getItem('lunchdrop')||'{}');if(s.day===today)hist=s.hist||[]}catch(e){}
 const save=()=>{try{localStorage.setItem('lunchdrop',JSON.stringify({day:today,hist}))}catch(e){}};
 
-const ok=s=>s.t===5||(budget.has(s.p)&&s.walk<=+$('walk').value&&!vetoed.has(s.name));
+const ok=s=>budget.has(s.p)&&s.walk<=+$('walk').value&&!vetoed.has(s.name);
 const pool=()=>SPOTS.filter(ok);
 // Every eligible spot has the same chance; tiers are just price/occasion labels
 function roll(){const el=pool();return el[Math.floor(Math.random()*el.length)]}
-const cardHTML=s=>`<div class="card" style="--t:${TIERS[s.t].c}"><div class="ph">${pic(s)}</div><div class="nm">${s.t===5?'???':esc(s.name)}</div></div>`;
+const cardHTML=s=>`<div class="card" style="--t:${TIERS[s.t].c}"><div class="ph">${pic(s)}</div><div class="nm">${esc(s.name)}</div></div>`;
 const byName=n=>SPOTS.find(s=>s.name===n);
 
 function render(){
@@ -220,10 +217,10 @@ function spin(){
 function done(s,el){
  spinning=false;$('go').disabled=false;el.classList.add('win');chime(s.t);
  const t=TIERS[s.t];$('res').style.setProperty('--t',t.c);
- $('rPh').innerHTML=pic(s);$('rTier').textContent=t.n;$('rName').textContent=s.t===5?'Golden ticket':s.name;
- $('rDish').textContent=s.dish;$('rMust').hidden=false;$('rMust').querySelector('small').textContent=s.t===5?'The rule':'Must order';
- $('rMeta').innerHTML=s.t===5?'':`<span><b>${s.walk} min</b> walk</span><span><b>${'£'.repeat(s.p)}</b></span>${s.note?`<span>${esc(s.note)}</span>`:''}`;
- $('rMap').hidden=s.t===5;$('rMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' Liverpool Street London');
+ $('rPh').innerHTML=pic(s);$('rTier').textContent=t.n;$('rName').textContent=s.name;
+ $('rDish').textContent=s.dish;$('rMust').hidden=false;$('rMust').querySelector('small').textContent='Must order';
+ $('rMeta').innerHTML=`<span><b>${s.walk} min</b> walk</span><span><b>${'£'.repeat(s.p)}</b></span>${s.note?`<span>${esc(s.note)}</span>`:''}`;
+ $('rMap').href=s.url||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' Liverpool Street London'));
  $('veto').dataset.name=s.name;$('rActs').hidden=false;
  hist.unshift({name:s.name});hist=hist.slice(0,6);save();render();
 }
@@ -232,7 +229,7 @@ $('budget').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
  if(budget.has(p)){if(budget.size===1)return;budget.delete(p)}else budget.add(p);b.setAttribute('aria-pressed',budget.has(p));render()});
 $('walk').addEventListener('input',e=>{$('walkV').textContent=e.target.value+' min';render()});
 $('go').addEventListener('click',spin);
-$('veto').addEventListener('click',e=>{const n=e.currentTarget.dataset.name;if(n!=='Golden ticket')vetoed.add(n);render();spin()});
+$('veto').addEventListener('click',e=>{const n=e.currentTarget.dataset.name;vetoed.add(n);render();spin()});
 addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();spin()}});
 const ro=new ResizeObserver(()=>{if(!spinning&&!$('strip').querySelector('.win'))idle()});ro.observe($('strip').parentElement);
 render();idle();
