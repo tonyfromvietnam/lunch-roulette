@@ -53,6 +53,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #000;
 .must{border-top:1px solid var(--line);padding-top:14px}
 .must small{display:block;color:var(--mute);font-size:14px}
 .must div{font-size:22px;line-height:1.3;margin-top:2px}
+.must p{margin:6px 0 0;color:var(--mute);font-size:15px;font-style:italic}
 .meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute);font-size:15px;margin:16px 0 22px}
 .meta b{color:var(--ink);font-weight:500}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -118,7 +119,7 @@ footer a{color:inherit}
   <div>
    <span class="tier" id="rTier">Ready when you are</span>
    <div class="name" id="rName">What's for lunch?</div>
-   <div class="must" id="rMust" hidden><small>Must order</small><div id="rDish"></div></div>
+   <div class="must" id="rMust" hidden><small>Must order</small><div id="rDish"></div><p id="rRec" hidden></p></div>
    <div class="meta" id="rMeta"></div>
    <div class="acts" id="rActs" hidden><a class="btn" id="rMap" href="#"><svg><use href="#pin"/></svg>Map</a><button class="btn" id="veto"><svg><use href="#again"/></svg>Spin again</button></div>
   </div>
@@ -135,37 +136,36 @@ const TIERS=[
  {n:'Proper lunch',c:'#8b5cf6'},
  {n:'Treat',c:'#ec4899'},
  {n:'Big spender',c:'#ef4444'}];
-// name, photo key, fallback icon, walk, price, tier, must order, review note, map link
+// name, photo key, fallback icon, walk, price, tier, must order, recommended by, map link
 const SPOTS=[
- ['Three Uncles','threeuncles','bowl',4,2,2,'Three roast meats on rice','','https://share.google/wAewac6rry2eKTQdw'],
- ['Nando\'s','nandos','chicken',2,2,2,'Half chicken with peri-salted chips','','https://share.google/CO2ohZPXF3OfFSbl9'],
- ['Mesi Cafe','mesicafe','coffee',5,1,1,'Lasagna','','https://share.google/JhNA7QLbh020BqADQ'],
- ['The Ivy City Garden','ivycitygarden','steak',3,3,4,'Steak frites','','https://share.google/iOHKLfprd3GhhsZkm'],
- ['Chipotle','chipotle','wrap',8,2,1,'Chicken burrito bowl','','https://share.google/lB65rHhyk3mnPnyQs'],
- ['Tortilla','tortilla','wrap',2,2,1,'Chicken burrito','','https://share.google/58QCXLvcAOkMf9zih'],
- ['Tesco','tesco','crisps',3,1,0,'Meal deal: main, snack, drink','','https://share.google/ayCKQTRDiHAs0xs3d'],
- ['M&S','ms','sandwich',2,1,0,'Meal deal sandwich and snack','','https://share.google/veklxgWnIFUTDs0V9'],
- ['Greggs','greggs','croissant',2,1,0,'Sausage roll','','https://share.google/5tKC1A06XawQjFRp0'],
- ['Honi Poke','honipoke','bowl',3,2,1,'Salmon poke bowl','','https://share.google/Bh1hG1QqfObYV6vsI'],
- ['Coco di Mama','cocodimama','pasta',2,1,1,'Slow-cooked beef ragu pasta','','https://share.google/DqOyg8eD0pEOJqJJb'],
- ['Moshi Moshi Sushi','moshimoshi','sushi',2,3,3,'Sushi set with miso soup','','https://share.google/aFFXP4NUMM3H5X17k'],
- ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','','https://share.google/TscgVuqvcQlaKuIp0'],
- ['Two Roosters','tworoosters','chicken',8,1,1,'Roasted Hainanese chicken rice plate','','https://share.google/aCUwU2nVqomxiG0Uu'],
- ['Bleecker Burger','bleecker','burger',9,2,1,'Bacon cheeseburger','','https://share.google/ZyJ0bvDqvCJSE7jqo'],
- ['The Salad Project','saladproject','salad',7,2,1,'The GOAT salad','','https://share.google/mwkOi2cS5Qz70PHlF'],
- ['The Lord Aberconway','lordaberconway','burger',2,2,2,'Pub burger and chips','','https://share.google/b6NVXYi6PlRKik5VE'],
- ['atis','atis','salad',7,2,1,'Seiz\'a Caesar with blackened chicken','','https://share.google/edwivmnPuxqHN1uar'],
- ['Farmer J','farmerj','bowl',3,2,1,'J\'s Classic fieldtray','','https://share.google/SogxLudfllvgEUdae'],
- ['Garbanzos','garbanzos','wrap',7,1,0,'Falafel pita','','https://share.google/bWljE2tmVlxxqIraH'],
- ['SushiDog','sushidog','sushi',3,2,1,'Salmon sushi roll','','https://share.google/gQBvye7DlMAo5p1ci'],
- ['Dumpling Shack','dumplingshack','bowl',9,2,1,'Pork sheng jian bao (pan-fried soup dumplings)','','https://share.google/HnahbnBZ8n9fqmWLK'],
- ['Birley','birley','sandwich',3,1,0,'Ham and taleggio baguette','','https://share.google/wVOucsFbU8U5YFFe7'],
- ['Smokoloko BBQ','smokoloko','steak',8,2,1,'Smoked brisket flatbread','','https://share.google/ODzvF96KxS42gnNit'],
- ['Pret A Manger','pret','sandwich',2,1,0,'Classic baguette and a coffee','','https://share.google/MuvRiSOm57eGAn32e'],
- ['Austin Friars Balls Brothers','ballsbrothers','burger',4,3,3,'Beer-battered haddock and chips','','https://share.google/4kM6YtQNQWAPgPL39'],
- ['Franco Manca','francomanca','pasta',3,2,1,'Sourdough pizza lunch deal','','https://share.google/Ml63tlDrBbT4lWClG'],
+ ['Three Uncles','threeuncles','bowl',4,2,2,'Three roast meats on rice','Rudston\'s recommendation','https://share.google/wAewac6rry2eKTQdw'],
+ ['Nando\'s','nandos','chicken',2,2,2,'Half chicken with peri-salted chips','Team favourite','https://share.google/CO2ohZPXF3OfFSbl9'],
+ ['Mesi Cafe','mesicafe','coffee',5,1,1,'Lasagna','Joe\'s recommendation','https://share.google/JhNA7QLbh020BqADQ'],
+ ['Chipotle','chipotle','wrap',8,2,1,'Chicken burrito bowl','Ethan\'s recommendation','https://share.google/lB65rHhyk3mnPnyQs'],
+ ['Tortilla','tortilla','wrap',2,2,1,'Chicken burrito','Rudston\'s recommendation','https://share.google/58QCXLvcAOkMf9zih'],
+ ['Tesco','tesco','crisps',3,1,0,'Meal deal: main, snack, drink','Nick\'s recommendation','https://share.google/ayCKQTRDiHAs0xs3d'],
+ ['M&S','ms','sandwich',2,1,0,'Meal deal sandwich and snack','Harvey\'s recommendation','https://share.google/veklxgWnIFUTDs0V9'],
+ ['Greggs','greggs','croissant',2,1,0,'Sausage roll','Ethan\'s recommendation','https://share.google/5tKC1A06XawQjFRp0'],
+ ['Honi Poke','honipoke','bowl',3,2,1,'Salmon poke bowl','Rudston\'s recommendation','https://share.google/Bh1hG1QqfObYV6vsI'],
+ ['Coco di Mama','cocodimama','pasta',2,1,1,'Slow-cooked beef ragu pasta','Rudston\'s recommendation','https://share.google/DqOyg8eD0pEOJqJJb'],
+ ['Moshi Moshi Sushi','moshimoshi','sushi',2,3,3,'Sushi set with miso soup','Ethan\'s recommendation','https://share.google/aFFXP4NUMM3H5X17k'],
+ ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','Nick\'s recommendation','https://share.google/TscgVuqvcQlaKuIp0'],
+ ['Two Roosters','tworoosters','chicken',8,1,1,'Roasted Hainanese chicken rice plate','Jordan\'s recommendation','https://share.google/aCUwU2nVqomxiG0Uu'],
+ ['Bleecker Burger','bleecker','burger',9,2,1,'Bacon cheeseburger','Jordan\'s recommendation','https://share.google/ZyJ0bvDqvCJSE7jqo'],
+ ['The Salad Project','saladproject','salad',7,2,1,'The GOAT salad','Jordan\'s recommendation','https://share.google/mwkOi2cS5Qz70PHlF'],
+ ['The Lord Aberconway','lordaberconway','burger',2,2,2,'Pub burger and chips','Findlay\'s recommendation','https://share.google/b6NVXYi6PlRKik5VE'],
+ ['atis','atis','salad',7,2,1,'Seiz\'a Caesar with blackened chicken','Gabs\'s recommendation','https://share.google/edwivmnPuxqHN1uar'],
+ ['Farmer J','farmerj','bowl',3,2,1,'J\'s Classic fieldtray','Gabs\'s recommendation','https://share.google/SogxLudfllvgEUdae'],
+ ['Garbanzos','garbanzos','wrap',7,1,0,'Falafel pita','Ada\'s recommendation','https://share.google/bWljE2tmVlxxqIraH'],
+ ['SushiDog','sushidog','sushi',3,2,1,'Salmon sushi roll','Samson\'s recommendation','https://share.google/gQBvye7DlMAo5p1ci'],
+ ['Dumpling Shack','dumplingshack','bowl',9,2,1,'Pork sheng jian bao (pan-fried soup dumplings)','Noah\'s recommendation','https://share.google/HnahbnBZ8n9fqmWLK'],
+ ['Birley','birley','sandwich',3,1,0,'Ham and taleggio baguette','Team favourite','https://share.google/wVOucsFbU8U5YFFe7'],
+ ['Smokoloko BBQ','smokoloko','steak',8,2,1,'Smoked brisket flatbread','Noah\'s recommendation','https://share.google/ODzvF96KxS42gnNit'],
+ ['Pret A Manger','pret','sandwich',2,1,0,'Classic baguette and a coffee','JPT\'s recommendation','https://share.google/MuvRiSOm57eGAn32e'],
+ ['Austin Friars Balls Brothers','ballsbrothers','burger',4,3,3,'Beer-battered haddock and chips','Findlay\'s recommendation','https://share.google/4kM6YtQNQWAPgPL39'],
+ ['Franco Manca','francomanca','pasta',3,2,1,'Sourdough pizza lunch deal','Noah\'s recommendation','https://share.google/Ml63tlDrBbT4lWClG'],
 ].map(([name,img,icon,walk,p,t,dish,note,url])=>({name,img,icon,walk,p,t,dish,note,url}));
-const PHOTOS=new Set(['threeuncles','nandos','mesicafe','ivycitygarden','chipotle','tortilla','tesco','ms','greggs','honipoke','cocodimama','moshimoshi','assenheims','tworoosters','bleecker','saladproject','lordaberconway','atis','farmerj','garbanzos','sushidog','dumplingshack','birley','smokoloko','pret','ballsbrothers','francomanca']);
+const PHOTOS=new Set(['threeuncles','nandos','mesicafe','chipotle','tortilla','tesco','ms','greggs','honipoke','cocodimama','moshimoshi','assenheims','tworoosters','bleecker','saladproject','lordaberconway','atis','farmerj','garbanzos','sushidog','dumplingshack','birley','smokoloko','pret','ballsbrothers','francomanca']);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -213,8 +213,8 @@ function done(s,el){
  spinning=false;$('go').disabled=false;el.classList.add('win');chime(s.t);
  const t=TIERS[s.t];$('res').style.setProperty('--t',t.c);
  $('rPh').innerHTML=pic(s);$('rTier').textContent=t.n;$('rName').textContent=s.name;
- $('rDish').textContent=s.dish;$('rMust').hidden=false;$('rMust').querySelector('small').textContent='Must order';
- $('rMeta').innerHTML=`<span><b>${s.walk} min</b> walk</span><span><b>${'£'.repeat(s.p)}</b></span>${s.note?`<span>${esc(s.note)}</span>`:''}`;
+ $('rDish').textContent=s.dish;$('rRec').textContent=s.note||'';$('rRec').hidden=!s.note;$('rMust').hidden=false;$('rMust').querySelector('small').textContent='Must order';
+ $('rMeta').innerHTML=`<span><b>${s.walk} min</b> walk</span><span><b>${'£'.repeat(s.p)}</b></span>`;
  $('rMap').href=s.url||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' Liverpool Street London'));
  $('veto').dataset.name=s.name;$('rActs').hidden=false;
  hist.unshift({name:s.name});hist=hist.slice(0,6);save();render();

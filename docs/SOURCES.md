@@ -7,7 +7,6 @@ Dish picks are house signatures and popular staples from each place's own menu, 
 | Three Uncles | Three roast meats on rice | House signature Cantonese siu mei combo |
 | Nando's | Half chicken with peri-salted chips | Menu staple |
 | Mesi Cafe | Lasagna | Praised in listing reviews for the Blomfield Street cafe |
-| The Ivy City Garden | Steak frites | Ivy brasserie classic |
 | Chipotle | Chicken burrito bowl | Most-ordered build |
 | Tortilla | Chicken burrito | Menu staple |
 | Tesco | Meal deal: main, snack, drink | Meal-deal staple |

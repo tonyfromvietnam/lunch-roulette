@@ -3,7 +3,7 @@
 All spots live in the `SPOTS` array in `index.html`:
 
 ```js
-// name, photo key, fallback icon, walk, price, tier, must order, review note, map link
+// name, photo key, fallback icon, walk, price, tier, must order, recommended by, map link
 ['Three Uncles','threeuncles','bowl',4,2,2,'Three roast meats on rice','','https://share.google/wAewac6rry2eKTQdw'],
 ```
 
@@ -16,7 +16,7 @@ All spots live in the `SPOTS` array in `index.html`:
 | price | 1 = under £10, 2 = £10–20, 3 = £20+, shown as £ symbols on the result (not a filter) |
 | tier | 0 Desk lunch · 1 Quick bite · 2 Proper lunch · 3 Treat · 4 Big spender |
 | must order | The dish shown on the result |
-| review note | Optional rating line, e.g. `The Infatuation 8.0` |
+| recommended by | Who recommends it, shown under the dish, e.g. `Noah's recommendation` or `Team favourite` |
 | map link | Google Maps link for the exact listing. Leave `''` to fall back to a name search |
 
 ## Adding a photo

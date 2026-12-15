@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 - 2026-12-15
+- Each result now shows who recommends it, under the must-order dish (e.g. "Noah's recommendation", "Team favourite").
+- Removed The Ivy City Garden.
+- 26 spots in the draw, 3.8% each.
+- Pages deploy fixed: separate build and deploy jobs with a retry.
+
 ## 0.7.0 - 2026-12-14
 - Removed McDonald's and Spitalfields Market.
 - Added 14 spots: Two Roosters, Bleecker Burger, The Salad Project, The Lord Aberconway, atis, Farmer J, Garbanzos, SushiDog, Dumpling Shack, Birley, Smokoloko BBQ, Pret A Manger, Austin Friars Balls Brothers, Franco Manca. Each has a real photo and its Google listing as the Map link.
