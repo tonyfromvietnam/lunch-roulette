@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - 2026-12-14
+- Removed McDonald's and Spitalfields Market.
+- Added 14 spots: Two Roosters, Bleecker Burger, The Salad Project, The Lord Aberconway, atis, Farmer J, Garbanzos, SushiDog, Dumpling Shack, Birley, Smokoloko BBQ, Pret A Manger, Austin Friars Balls Brothers, Franco Manca. Each has a real photo and its Google listing as the Map link.
+- 27 spots in the draw, 3.7% each.
+
 ## 0.6.0 - 2026-12-08
 - Removed the budget and walk-time filters. All 15 spots are always in the draw at 6.7% each; price and walk time now show on the result as information only.
 - Removed the Pivotal Partners logo from the header.

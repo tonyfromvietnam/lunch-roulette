@@ -143,17 +143,29 @@ const SPOTS=[
  ['The Ivy City Garden','ivycitygarden','steak',3,3,4,'Steak frites','','https://share.google/iOHKLfprd3GhhsZkm'],
  ['Chipotle','chipotle','wrap',8,2,1,'Chicken burrito bowl','','https://share.google/lB65rHhyk3mnPnyQs'],
  ['Tortilla','tortilla','wrap',2,2,1,'Chicken burrito','','https://share.google/58QCXLvcAOkMf9zih'],
- ['McDonald\'s','mcdonalds','burger',2,1,1,'Big Mac meal','','https://share.google/lOHkmz7n9R4NtvRhM'],
  ['Tesco','tesco','crisps',3,1,0,'Meal deal: main, snack, drink','','https://share.google/ayCKQTRDiHAs0xs3d'],
- ['Spitalfields Market','spitalfields','stall',9,2,1,'Graze the street-food stalls','','https://share.google/FZcvAuGQslnvIv7vi'],
  ['M&S','ms','sandwich',2,1,0,'Meal deal sandwich and snack','','https://share.google/veklxgWnIFUTDs0V9'],
  ['Greggs','greggs','croissant',2,1,0,'Sausage roll','','https://share.google/5tKC1A06XawQjFRp0'],
  ['Honi Poke','honipoke','bowl',3,2,1,'Salmon poke bowl','','https://share.google/Bh1hG1QqfObYV6vsI'],
  ['Coco di Mama','cocodimama','pasta',2,1,1,'Slow-cooked beef ragu pasta','','https://share.google/DqOyg8eD0pEOJqJJb'],
  ['Moshi Moshi Sushi','moshimoshi','sushi',2,3,3,'Sushi set with miso soup','','https://share.google/aFFXP4NUMM3H5X17k'],
- ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','','https://share.google/TscgVuqvcQlaKuIp0']
+ ['Assenheims 56','assenheims','chicken',5,2,1,'Marinated chicken box','','https://share.google/TscgVuqvcQlaKuIp0'],
+ ['Two Roosters','tworoosters','chicken',8,1,1,'Roasted Hainanese chicken rice plate','','https://share.google/aCUwU2nVqomxiG0Uu'],
+ ['Bleecker Burger','bleecker','burger',9,2,1,'Bacon cheeseburger','','https://share.google/ZyJ0bvDqvCJSE7jqo'],
+ ['The Salad Project','saladproject','salad',7,2,1,'The GOAT salad','','https://share.google/mwkOi2cS5Qz70PHlF'],
+ ['The Lord Aberconway','lordaberconway','burger',2,2,2,'Pub burger and chips','','https://share.google/b6NVXYi6PlRKik5VE'],
+ ['atis','atis','salad',7,2,1,'Seiz\'a Caesar with blackened chicken','','https://share.google/edwivmnPuxqHN1uar'],
+ ['Farmer J','farmerj','bowl',3,2,1,'J\'s Classic fieldtray','','https://share.google/SogxLudfllvgEUdae'],
+ ['Garbanzos','garbanzos','wrap',7,1,0,'Falafel pita','','https://share.google/bWljE2tmVlxxqIraH'],
+ ['SushiDog','sushidog','sushi',3,2,1,'Salmon sushi roll','','https://share.google/gQBvye7DlMAo5p1ci'],
+ ['Dumpling Shack','dumplingshack','bowl',9,2,1,'Pork sheng jian bao (pan-fried soup dumplings)','','https://share.google/HnahbnBZ8n9fqmWLK'],
+ ['Birley','birley','sandwich',3,1,0,'Ham and taleggio baguette','','https://share.google/wVOucsFbU8U5YFFe7'],
+ ['Smokoloko BBQ','smokoloko','steak',8,2,1,'Smoked brisket flatbread','','https://share.google/ODzvF96KxS42gnNit'],
+ ['Pret A Manger','pret','sandwich',2,1,0,'Classic baguette and a coffee','','https://share.google/MuvRiSOm57eGAn32e'],
+ ['Austin Friars Balls Brothers','ballsbrothers','burger',4,3,3,'Beer-battered haddock and chips','','https://share.google/4kM6YtQNQWAPgPL39'],
+ ['Franco Manca','francomanca','pasta',3,2,1,'Sourdough pizza lunch deal','','https://share.google/Ml63tlDrBbT4lWClG'],
 ].map(([name,img,icon,walk,p,t,dish,note,url])=>({name,img,icon,walk,p,t,dish,note,url}));
-const PHOTOS=new Set(['threeuncles','nandos','mesicafe','ivycitygarden','chipotle','tortilla','mcdonalds','tesco','spitalfields','ms','greggs','honipoke','cocodimama','moshimoshi','assenheims']);
+const PHOTOS=new Set(['threeuncles','nandos','mesicafe','ivycitygarden','chipotle','tortilla','tesco','ms','greggs','honipoke','cocodimama','moshimoshi','assenheims','tworoosters','bleecker','saladproject','lordaberconway','atis','farmerj','garbanzos','sushidog','dumplingshack','birley','smokoloko','pret','ballsbrothers','francomanca']);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
