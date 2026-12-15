@@ -14,7 +14,7 @@ White, black, Urbanist, thin rules.
 1. Hit **Spin** (or press Space).
 2. Don't like it? **Spin again** removes it for this session and spins again.
 
-**Every spot has the same chance.** All 27 spots are always in the draw, that's 3.7% each. There are no budget or walk filters; price and walk time are shown on the result as information only. The odds line under the reel shows the live figure as spots are spun away.
+**Every spot has the same chance.** All 26 spots are always in the draw, that's 3.8% each. There are no budget or walk filters; price and walk time are shown on the result as information only. The odds line under the reel shows the live figure as spots are spun away.
 
 Colours are just labels for the kind of lunch:
 
@@ -24,7 +24,6 @@ Colours are just labels for the kind of lunch:
 | 🔵 | Quick bite | Chipotle, Tortilla, Honi Poke |
 | 🟣 | Proper lunch | Three Uncles, Nando's |
 | 🩷 | Treat | Moshi Moshi Sushi |
-| 🔴 | Big spender | The Ivy City Garden |
 
 More detail: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
 
